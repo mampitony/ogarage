@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View (Odoo 19) -->
+    <record id="rav_modele_view_tree" model="ir.ui.view">
+        <field name="name">rav.modele.tree</field>
+        <field name="model">rav.modele</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="constructeur_id" />
+                <field name="system_count" string="Nombre de Systèmes" />
+                <field name="description" />
+                <field name="photo"
+                    widget="image"
+                    width="120"
+                    options="{'size': (120, 170), 'preview_image': false}"
+                    class="o_image_small rounded"
+                    string=" " />
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="rav_modele_view_form" model="ir.ui.view">
+        <field name="name">rav.modele.form</field>
+        <field name="model">rav.modele</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar" />
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"
+                                placeholder="Nom du Modèle (ex: Landcruiser 70 Series)" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="constructeur_id" options="{'no_create': True}" />
+                            <field name="system_count" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"
+                                placeholder="Description détaillée du modèle..." />
+                        </page>
+                        <page string="Systèmes">
+                            <field name="system_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="code_moteur_id" />
+                                    <field name="moteur_id" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="rav_modele_view_search" model="ir.ui.view">
+        <field name="name">rav.modele.search</field>
+        <field name="model">rav.modele</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="constructeur_id" />
+                <field name="description" />
+                <filter string="Constructeur" name="group_constructeur"
+                    context="{'group_by':'constructeur_id'}" />
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="rav_modele_action" model="ir.actions.act_window">
+        <field name="name">Modèles</field>
+        <field name="res_model">rav.modele</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un nouveau modèle
+            </p>
+            <p>
+                Enregistrez les modèles de véhicules (Landcruiser, Corolla, etc.)
+            </p>
+        </field>
+    </record>
+
+</odoo>

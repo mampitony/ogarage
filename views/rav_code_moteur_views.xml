@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View (Odoo 19) -->
+    <record id="rav_code_moteur_view_tree" model="ir.ui.view">
+        <field name="name">rav.code.moteur.tree</field>
+        <field name="model">rav.code.moteur</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="system_count" string="Nombre de Systèmes" />
+                <field name="description" />
+                <field name="photo"
+                    widget="image"
+                    width="120"
+                    options="{'size': (120, 170), 'preview_image': false}"
+                    class="o_image_small rounded"
+                    string=" " />
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="rav_code_moteur_view_form" model="ir.ui.view">
+        <field name="name">rav.code.moteur.form</field>
+        <field name="model">rav.code.moteur</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar" />
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Code Moteur (ex: 1HZ, 2TR)" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="system_count" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"
+                                placeholder="Description détaillée du code moteur..." />
+                        </page>
+                        <page string="Systèmes Utilisant ce Code">
+                            <field name="system_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="constructeur_id" />
+                                    <field name="modele_id" />
+                                    <field name="moteur_id" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="rav_code_moteur_view_search" model="ir.ui.view">
+        <field name="name">rav.code.moteur.search</field>
+        <field name="model">rav.code.moteur</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="description" />
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="rav_code_moteur_action" model="ir.actions.act_window">
+        <field name="name">Codes Moteur</field>
+        <field name="res_model">rav.code.moteur</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un nouveau code moteur
+            </p>
+            <p>
+                Enregistrez les codes moteurs (1HZ, 2TR, etc.)
+            </p>
+        </field>
+    </record>
+
+</odoo>

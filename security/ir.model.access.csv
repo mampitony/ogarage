@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rav_constructeur,access_rav_constructeur,model_rav_constructeur,base.group_user,1,1,1,1
+access_rav_modele,access_rav_modele,model_rav_modele,base.group_user,1,1,1,1
+access_rav_system,access_rav_system,model_rav_system,base.group_user,1,1,1,1
+access_rav_code_moteur,access_rav_code_moteur,model_rav_code_moteur,base.group_user,1,1,1,1
+access_rav_moteur,access_rav_moteur,model_rav_moteur,base.group_user,1,1,1,1

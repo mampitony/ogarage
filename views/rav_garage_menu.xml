@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Menu Principal GARAGE -->
+    <menuitem 
+        id="rav_garage_main_menu"
+        name="Garage"
+        sequence="10"
+        web_icon="rav_garage_catalogue,static/description/icon.png"/>
+
+    <!-- Sous-menus -->
+    <menuitem 
+        id="rav_garage_constructeur_menu"
+        name="Constructeurs"
+        parent="rav_garage_main_menu"
+        action="rav_constructeur_action"
+        sequence="10"/>
+
+    <menuitem 
+        id="rav_garage_modele_menu"
+        name="Modèles"
+        parent="rav_garage_main_menu"
+        action="rav_modele_action"
+        sequence="20"/>
+
+    <menuitem 
+        id="rav_garage_system_menu"
+        name="Systèmes"
+        parent="rav_garage_main_menu"
+        action="rav_system_action"
+        sequence="30"/>
+
+    <menuitem 
+        id="rav_garage_code_moteur_menu"
+        name="Codes Moteur"
+        parent="rav_garage_main_menu"
+        action="rav_code_moteur_action"
+        sequence="40"/>
+
+    <menuitem 
+        id="rav_garage_moteur_menu"
+        name="Moteurs"
+        parent="rav_garage_main_menu"
+        action="rav_moteur_action"
+        sequence="50"/>
+
+</odoo>

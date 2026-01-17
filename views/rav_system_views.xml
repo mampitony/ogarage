@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View (Odoo 19) -->
+    <record id="rav_system_view_tree" model="ir.ui.view">
+        <field name="name">rav.system.tree</field>
+        <field name="model">rav.system</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="constructeur_id" />
+                <field name="modele_id" />
+                <field name="code_moteur_id" />
+                <field name="moteur_id" />
+                <field name="photo"
+                    widget="image"
+                    width="120"
+                    options="{'size': (120, 170), 'preview_image': false}"
+                    class="o_image_small rounded"
+                    string=" " />
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="rav_system_view_form" model="ir.ui.view">
+        <field name="name">rav.system.form</field>
+        <field name="model">rav.system</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar" />
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"
+                                placeholder="Nom du Système (ex: INJECTION COMMON RAIL)" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Véhicule">
+                            <field name="constructeur_id" readonly="1" />
+                            <field name="modele_id" options="{'no_create': True}" />
+                        </group>
+                        <group string="Moteur">
+                            <field name="code_moteur_id" options="{'no_create': True}" />
+                            <field name="moteur_id" options="{'no_create': True}" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"
+                                placeholder="Description détaillée du système..." />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="rav_system_view_search" model="ir.ui.view">
+        <field name="name">rav.system.search</field>
+        <field name="model">rav.system</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="constructeur_id" />
+                <field name="modele_id" />
+                <field name="code_moteur_id" />
+                <field name="moteur_id" />
+                <field name="description" />
+                <filter string="Constructeur" name="group_constructeur"
+                    context="{'group_by':'constructeur_id'}" />
+                <filter string="Modèle" name="group_modele" context="{'group_by':'modele_id'}" />
+                <filter string="Code Moteur" name="group_code"
+                    context="{'group_by':'code_moteur_id'}" />
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="rav_system_action" model="ir.actions.act_window">
+        <field name="name">Systèmes</field>
+        <field name="res_model">rav.system</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un nouveau système
+            </p>
+            <p>
+                Enregistrez les systèmes d'injection (COMMON RAIL, etc.)
+            </p>
+        </field>
+    </record>
+
+</odoo>
